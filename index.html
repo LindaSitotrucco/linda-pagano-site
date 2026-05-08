@@ -619,6 +619,39 @@
     letter-spacing: 0.05em;
   }
 
+  .wa-btn {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    background: var(--nude);
+    border: 1px solid var(--nude-dark);
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .wa-btn::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: #25D366;
+    transform: scaleY(0);
+    transition: transform 0.3s;
+  }
+
+  .wa-btn:hover::before { transform: scaleY(1); }
+  .wa-btn:hover { background: var(--white); border-color: #25D366; }
+  .wa-btn svg:first-child { color: #25D366; }
+
+  .wa-btn-secondary {
+    background: var(--white);
+    border-style: dashed;
+  }
+
   .success-msg {
     display: none;
     background: var(--nude);
@@ -882,57 +915,73 @@
     </div>
   </div>
   <div class="prenota-form">
-    <h3>Richiedi il tuo appuntamento</h3>
-    <form id="bookingForm" onsubmit="handleSubmit(event)">
-      <div class="form-row">
-        <div class="form-group">
-          <label for="nome">Nome</label>
-          <input type="text" id="nome" name="nome" placeholder="Il tuo nome" required>
+    <h3>Scegli il servizio e scrivimi</h3>
+    <p style="font-size:0.9rem;color:var(--text-light);line-height:1.7;margin-bottom:36px;">
+      Seleziona il trattamento che ti interessa: si aprirà direttamente WhatsApp con un messaggio precompilato. Sarà sufficiente inviarlo e Linda ti risponderà al più presto!
+    </p>
+
+    <div style="display:flex;flex-direction:column;gap:14px;">
+
+      <a href="https://wa.me/393516858814?text=Ciao%20Linda!%20Vorrei%20prenotare%20una%20consulenza%20per%20le%20*Sopracciglia*%20(Microblading%2C%20Ombr%C3%A9%20o%20Combination%20Brows).%0A%0APotremmo%20fissare%20un%20appuntamento%3F%20%F0%9F%99%8F"
+         target="_blank" class="wa-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0">
+          <path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.37 5.07L2 22l5.09-1.35A9.96 9.96 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm4.93 13.57c-.2.57-1.18 1.09-1.62 1.15-.41.06-.93.08-1.5-.09-.35-.1-.8-.24-1.37-.48-2.4-1.04-3.97-3.44-4.09-3.6-.12-.16-.97-1.29-.97-2.46 0-1.17.61-1.74.83-1.98.22-.24.48-.3.64-.3l.46.01c.15.01.35-.06.54.41.2.49.69 1.68.75 1.8.06.12.1.27.02.43-.08.16-.12.26-.24.4-.12.14-.25.32-.36.43-.12.12-.24.24-.1.47.14.23.61.99 1.31 1.6.9.8 1.66 1.05 1.89 1.16.23.11.37.09.5-.05.14-.14.58-.68.74-.91.16-.23.32-.19.54-.11.22.08 1.4.66 1.64.78.24.12.4.18.46.28.06.1.06.57-.14 1.14z"/>
+        </svg>
+        <div>
+          <div style="font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;opacity:0.6;margin-bottom:3px">Servizio</div>
+          <div style="font-size:1rem;font-family:'Cormorant Garamond',serif">Sopracciglia</div>
         </div>
-        <div class="form-group">
-          <label for="cognome">Cognome</label>
-          <input type="text" id="cognome" name="cognome" placeholder="Il tuo cognome" required>
-        </div>
-      </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label for="email">Email</label>
-          <input type="email" id="email" name="email" placeholder="la.tua@email.it" required>
-        </div>
-        <div class="form-group">
-          <label for="telefono">Telefono</label>
-          <input type="tel" id="telefono" name="telefono" placeholder="+39 000 000 0000" required>
-        </div>
-      </div>
-      <div class="form-group">
-        <label for="servizio">Servizio desiderato</label>
-        <select id="servizio" name="servizio" required>
-          <option value="" disabled selected>Seleziona un servizio</option>
-          <option value="sopracciglia">Sopracciglia (Microblading, Ombré, Combination)</option>
-          <option value="labbra">Labbra (Lip Blush, Aquarelle, Contorno)</option>
-          <option value="occhi">Occhi (Eyeliner, Lash Line Enhancement)</option>
-          <option value="consulenza">Solo consulenza informativa</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label for="disponibilita">Disponibilità preferita</label>
-        <input type="text" id="disponibilita" name="disponibilita" placeholder="Es. mattina dal lunedì al mercoledì, pomeriggio venerdì…">
-      </div>
-      <div class="form-group">
-        <label for="messaggio">Messaggio (opzionale)</label>
-        <textarea id="messaggio" name="messaggio" placeholder="Raccontami le tue aspettative, eventuali domande o dubbi…"></textarea>
-      </div>
-      <button type="submit" class="btn-submit">
-        Invia la richiesta
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-left:auto;flex-shrink:0">
           <path d="M5 12h14M12 5l7 7-7 7"/>
         </svg>
-      </button>
-      <p class="form-note">Linda risponderà entro 24 ore per confermare il tuo appuntamento.</p>
-      <div class="success-msg" id="successMsg">
-        Grazie per la tua richiesta! Ti contatteremo presto per confermare l'appuntamento. ✨
-      </div>
-    </form>
+      </a>
+
+      <a href="https://wa.me/393516858814?text=Ciao%20Linda!%20Vorrei%20prenotare%20una%20consulenza%20per%20le%20*Labbra*%20(Lip%20Blush%2C%20Aquarelle%20o%20Contorno%20labbra).%0A%0APotremmo%20fissare%20un%20appuntamento%3F%20%F0%9F%99%8F"
+         target="_blank" class="wa-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0">
+          <path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.37 5.07L2 22l5.09-1.35A9.96 9.96 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm4.93 13.57c-.2.57-1.18 1.09-1.62 1.15-.41.06-.93.08-1.5-.09-.35-.1-.8-.24-1.37-.48-2.4-1.04-3.97-3.44-4.09-3.6-.12-.16-.97-1.29-.97-2.46 0-1.17.61-1.74.83-1.98.22-.24.48-.3.64-.3l.46.01c.15.01.35-.06.54.41.2.49.69 1.68.75 1.8.06.12.1.27.02.43-.08.16-.12.26-.24.4-.12.14-.25.32-.36.43-.12.12-.24.24-.1.47.14.23.61.99 1.31 1.6.9.8 1.66 1.05 1.89 1.16.23.11.37.09.5-.05.14-.14.58-.68.74-.91.16-.23.32-.19.54-.11.22.08 1.4.66 1.64.78.24.12.4.18.46.28.06.1.06.57-.14 1.14z"/>
+        </svg>
+        <div>
+          <div style="font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;opacity:0.6;margin-bottom:3px">Servizio</div>
+          <div style="font-size:1rem;font-family:'Cormorant Garamond',serif">Labbra</div>
+        </div>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-left:auto;flex-shrink:0">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+
+      <a href="https://wa.me/393516858814?text=Ciao%20Linda!%20Vorrei%20prenotare%20una%20consulenza%20per%20gli%20*Occhi*%20(Eyeliner%20permanente%20o%20Lash%20Line%20Enhancement).%0A%0APotremmo%20fissare%20un%20appuntamento%3F%20%F0%9F%99%8F"
+         target="_blank" class="wa-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0">
+          <path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.37 5.07L2 22l5.09-1.35A9.96 9.96 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm4.93 13.57c-.2.57-1.18 1.09-1.62 1.15-.41.06-.93.08-1.5-.09-.35-.1-.8-.24-1.37-.48-2.4-1.04-3.97-3.44-4.09-3.6-.12-.16-.97-1.29-.97-2.46 0-1.17.61-1.74.83-1.98.22-.24.48-.3.64-.3l.46.01c.15.01.35-.06.54.41.2.49.69 1.68.75 1.8.06.12.1.27.02.43-.08.16-.12.26-.24.4-.12.14-.25.32-.36.43-.12.12-.24.24-.1.47.14.23.61.99 1.31 1.6.9.8 1.66 1.05 1.89 1.16.23.11.37.09.5-.05.14-.14.58-.68.74-.91.16-.23.32-.19.54-.11.22.08 1.4.66 1.64.78.24.12.4.18.46.28.06.1.06.57-.14 1.14z"/>
+        </svg>
+        <div>
+          <div style="font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;opacity:0.6;margin-bottom:3px">Servizio</div>
+          <div style="font-size:1rem;font-family:'Cormorant Garamond',serif">Occhi</div>
+        </div>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-left:auto;flex-shrink:0">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+
+      <a href="https://wa.me/393516858814?text=Ciao%20Linda!%20Vorrei%20avere%20informazioni%20sui%20tuoi%20servizi%20di%20trucco%20permanente%20e%20prenotare%20una%20consulenza.%0A%0APuoi%20aiutarmi%3F%20%F0%9F%99%8F"
+         target="_blank" class="wa-btn wa-btn-secondary">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0">
+          <path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.37 5.07L2 22l5.09-1.35A9.96 9.96 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm4.93 13.57c-.2.57-1.18 1.09-1.62 1.15-.41.06-.93.08-1.5-.09-.35-.1-.8-.24-1.37-.48-2.4-1.04-3.97-3.44-4.09-3.6-.12-.16-.97-1.29-.97-2.46 0-1.17.61-1.74.83-1.98.22-.24.48-.3.64-.3l.46.01c.15.01.35-.06.54.41.2.49.69 1.68.75 1.8.06.12.1.27.02.43-.08.16-.12.26-.24.4-.12.14-.25.32-.36.43-.12.12-.24.24-.1.47.14.23.61.99 1.31 1.6.9.8 1.66 1.05 1.89 1.16.23.11.37.09.5-.05.14-.14.58-.68.74-.91.16-.23.32-.19.54-.11.22.08 1.4.66 1.64.78.24.12.4.18.46.28.06.1.06.57-.14 1.14z"/>
+        </svg>
+        <div>
+          <div style="font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;opacity:0.6;margin-bottom:3px">Non sai ancora cosa vuoi?</div>
+          <div style="font-size:1rem;font-family:'Cormorant Garamond',serif">Solo una consulenza informativa</div>
+        </div>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-left:auto;flex-shrink:0">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+
+    </div>
+    <p style="font-size:0.75rem;color:var(--text-light);margin-top:24px;text-align:center;letter-spacing:0.05em;">
+      Linda risponde solitamente entro poche ore. La consulenza è gratuita e senza impegno.
+    </p>
   </div>
 </section>
 
